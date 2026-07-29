@@ -23,6 +23,22 @@ Transform static medical documents into an AI-powered knowledge assistant using 
 
 ---
 
+# 🎥 Project Demo
+
+<div align="center">
+
+<a href="https://youtu.be/g9zQv6vnxws" target="_blank">
+    <img src="https://img.youtube.com/vi/g9zQv6vnxws/maxresdefault.jpg"
+         alt="CuraAI Demo"
+         width="900">
+</a>
+
+### ▶️ Click the preview above to watch the complete project walkthrough
+
+</div>
+
+---
+
 # 📖 Overview
 
 CuraAI is an end-to-end **Retrieval-Augmented Generation (RAG)** application that allows users to upload medical PDF documents and ask questions using natural language.
