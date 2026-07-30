@@ -60,8 +60,6 @@ def query_chain(chain, user_input: str):
 
         logger.debug(f"Chain response: {response}")
 
-        return response
-
     except Exception as exc:
         # Log the complete exception traceback.
         logger.exception("Error while executing RetrievalQA chain.")

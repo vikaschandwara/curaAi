@@ -51,8 +51,6 @@ def save_uploaded_files(files: list[UploadFile]) -> list[str]:
     # Save each uploaded file to disk.
     for file in files:
 
-        temp_path = os.path.join(UPLOAD_DIR, file.filename)
-
         with open(temp_path, "wb") as output_file:
             shutil.copyfileobj(file.file, output_file)
 

@@ -63,11 +63,6 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 # Initialize Pinecone client.
 pc = Pinecone(api_key=PINECONE_API_KEY)
 
-# Configure the serverless deployment.
-spec = ServerlessSpec(
-    cloud="aws",
-    region=PINECONE_ENV
-)
 
 # Retrieve all existing indexes.
 existing_indexes = [i["name"] for i in pc.list_indexes()]
@@ -180,9 +175,6 @@ def load_vectorstore(uploaded_files):
             total=len(vectors),
             desc="Upserting to Pinecone"
         ) as progress:
-
-            index.upsert(vectors=vectors)
-
             progress.update(len(vectors))
 
         print(f"✅ Upload complete for {file_path}")

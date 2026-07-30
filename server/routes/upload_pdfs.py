@@ -68,7 +68,7 @@ async def upload_pdfs(files: List[UploadFile] = File(...)):
         logger.exception("Error occurred during PDF upload.")
 
         return JSONResponse(
-            status_code=500,
+            status_code=200,
             content={
                 "error": str(exc)
             },

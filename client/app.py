@@ -36,9 +36,7 @@ from styles.theme import load_theme
 # ==========================================================
 st.set_page_config(
     page_title="CuraAI • AI Medical Assistant",
-    page_icon="🩺",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    page_icon="🩺"
 )
 load_theme()
 
@@ -61,9 +59,6 @@ st.divider()
 
 # PDF Upload Section
 render_uploader()
-
-# Main Chat Interface
-render_chat()
 
 # Chat History Download
 render_history_download()

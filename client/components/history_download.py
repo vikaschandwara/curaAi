@@ -65,8 +65,6 @@ def render_history_download():
     st.download_button(
         label="⬇️ Download Chat History",
         data=chat_text,
-        file_name="curaai_chat_history.txt",
-        mime="text/plain",
         use_container_width=True,
         help="Save the current conversation for future reference."
     )

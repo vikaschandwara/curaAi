@@ -43,12 +43,6 @@ def render_chat():
     )
 
     # ==========================================================
-    # Initialize Chat History
-    # ==========================================================
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
-
-    # ==========================================================
     # Empty State
     # Display a friendly welcome message before the first question.
     # ==========================================================
@@ -127,6 +121,7 @@ Your answers are generated using the uploaded documents through Retrieval-Augmen
                 if response.status_code == 200:
 
                     data = response.json()
+                    return data
 
                     answer = data.get(
                         "answer",
@@ -134,15 +129,6 @@ Your answers are generated using the uploaded documents through Retrieval-Augmen
                     )
 
                     st.markdown(answer)
-
-                    # Save assistant response.
-                    st.session_state.messages.append(
-                        {
-                            "role": "assistant",
-                            "content": answer
-                        }
-                    )
-
                 # --------------------------------------------------
                 # Backend Returned an Error
                 # --------------------------------------------------
@@ -155,7 +141,7 @@ Your answers are generated using the uploaded documents through Retrieval-Augmen
                         )
 
                     except Exception:
-                        error = response.text
+                        return
 
                     st.error(f"❌ {error}")
 

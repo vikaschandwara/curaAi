@@ -52,7 +52,6 @@ def render_uploader():
     uploaded_files = st.sidebar.file_uploader(
         label="Choose PDF files",
         type=["pdf"],
-        accept_multiple_files=True,
         help="You can upload multiple PDF files at once."
     )
 
@@ -67,7 +66,6 @@ def render_uploader():
     # =====================================================
     upload_clicked = st.sidebar.button(
         "⬆️ Build Knowledge Base",
-        use_container_width=True
     )
 
     # =====================================================
@@ -89,12 +87,3 @@ def render_uploader():
 
             response = upload_pdfs_api(uploaded_files)
 
-        # Backend responded successfully.
-        if response.status_code == 200:
-            st.sidebar.success("✅ Documents uploaded successfully!")
-
-        # Backend returned an error.
-        else:
-            st.sidebar.error(
-                f"❌ Upload failed.\n\n{response.text}"
-            )
